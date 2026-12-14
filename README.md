@@ -9,6 +9,21 @@ code search, grounded answers with file-and-line citations) and Phase 2 (assessm
 the timed interview, evaluation and the Evidence Desk). Originality analysis, commit-history analysis and
 the final authenticity verdict come in later phases.
 
+## Quick start
+
+Needs Docker Desktop (running, with 8 GB of memory) and a [Gemini API key](https://aistudio.google.com/apikey).
+
+```bash
+git clone https://github.com/Sirichandanareddynukala21/SkillTrace.git
+cd SkillTrace
+cp .env.example .env     # open .env and set GEMINI_API_KEY and JWT_SECRET (openssl rand -hex 32)
+make up                  # the first build takes several minutes
+```
+
+Open http://localhost:5173/signin and sign in as `evaluator@demo.local` or `candidate@demo.local`, password
+`Demo@123`. Stop with `make down`. If port 5173 is taken, set `FRONTEND_PORT` in `.env` to a free port (and
+`APP_BASE_URL` to match) and open that port instead. Details: [Run with Docker](#run-with-docker).
+
 ## Architecture
 
 ```

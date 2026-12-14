@@ -5,6 +5,7 @@
 # Windows: use scripts/demo.ps1, scripts/reset.ps1, scripts/test.ps1
 -include .env
 BACKEND_PORT ?= 8010
+FRONTEND_PORT ?= 5173
 BIN := backend/.venv/bin
 
 .PHONY: setup db migrate seed demo reset test restart health up down logs ps docker-reset ollama-pull \
@@ -63,7 +64,7 @@ health:
 # Build and start every service, and wait until each is healthy.
 up: .env
 	docker compose up -d --build --wait
-	@echo "Open http://localhost:5173/signin   (first time only: make ollama-pull)"
+	@echo "Open http://localhost:$(FRONTEND_PORT)/signin   (first time only: make ollama-pull)"
 
 down:
 	docker compose down

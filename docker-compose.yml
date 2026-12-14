@@ -80,7 +80,7 @@ services:
       # The browser calls /api on port 5173; Vite forwards it to the backend service.
       BACKEND_URL: http://backend:8010
     ports:
-      - "5173:5173"
+      - "${FRONTEND_PORT:-5173}:5173"
     volumes:
       - ./frontend/src:/srv/frontend/src  # live reload while developing
     depends_on:
