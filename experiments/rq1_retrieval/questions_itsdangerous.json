@@ -1,0 +1,30 @@
+{
+  "_comment": "Second, larger question set for https://github.com/pallets/itsdangerous at commit 672971d66a2ef9f85151e53283113f33d642dabd. Used to check that results on the fixture carry over to a real repository. Same format as questions.json.",
+  "questions": [
+    {"type": "exact_identifier", "q": "derive_key", "relevant": [["src/itsdangerous/signer.py", "Signer.derive_key"]]},
+    {"type": "exact_identifier", "q": "What does base64_decode do?", "relevant": [["src/itsdangerous/encoding.py", "base64_decode"]]},
+    {"type": "exact_identifier", "q": "iter_unsigners", "relevant": [["src/itsdangerous/serializer.py", "Serializer.iter_unsigners"], ["src/itsdangerous/timed.py", "TimedSerializer.iter_unsigners"]]},
+    {"type": "exact_identifier", "q": "Where is SignatureExpired raised?", "relevant": [["src/itsdangerous/timed.py", "TimestampSigner.unsign"]]},
+    {"type": "exact_identifier", "q": "_make_keys_list", "relevant": [["src/itsdangerous/signer.py", "_make_keys_list"]]},
+
+    {"type": "filename", "q": "url_safe.py", "relevant": [["src/itsdangerous/url_safe.py", null]]},
+    {"type": "filename", "q": "What is in encoding.py?", "relevant": [["src/itsdangerous/encoding.py", null]]},
+    {"type": "filename", "q": "What does exc.py contain?", "relevant": [["src/itsdangerous/exc.py", null]]},
+
+    {"type": "semantic", "q": "where is the timestamp checked for expiry", "relevant": [["src/itsdangerous/timed.py", "TimestampSigner.unsign"]]},
+    {"type": "semantic", "q": "how is the signature compared safely", "relevant": [["src/itsdangerous/signer.py", "SigningAlgorithm.verify_signature"], ["src/itsdangerous/signer.py", "Signer.verify_signature"]]},
+    {"type": "semantic", "q": "how is data compressed before encoding", "relevant": [["src/itsdangerous/url_safe.py", "URLSafeSerializerMixin.dump_payload"]]},
+    {"type": "semantic", "q": "how is the secret turned into the key used for signing", "relevant": [["src/itsdangerous/signer.py", "Signer.derive_key"]]},
+    {"type": "semantic", "q": "How can old secrets still be accepted after rotating to a new one?", "relevant": [["src/itsdangerous/signer.py", "Signer.verify_signature"], ["src/itsdangerous/signer.py", "_make_keys_list"], ["src/itsdangerous/serializer.py", "Serializer.iter_unsigners"]]},
+
+    {"type": "behaviour", "q": "what happens when the signature does not match", "relevant": [["src/itsdangerous/signer.py", "Signer.unsign"]]},
+    {"type": "behaviour", "q": "What happens when the payload cannot be decoded?", "relevant": [["src/itsdangerous/serializer.py", "Serializer.load_payload"], ["src/itsdangerous/url_safe.py", "URLSafeSerializerMixin.load_payload"]]},
+    {"type": "behaviour", "q": "What is returned when loading untrusted data fails verification?", "relevant": [["src/itsdangerous/serializer.py", "Serializer._loads_unsafe_impl"], ["src/itsdangerous/serializer.py", "Serializer.loads_unsafe"]]},
+
+    {"type": "cross_file", "q": "how does the serializer load a signed payload", "relevant": [["src/itsdangerous/serializer.py", "Serializer.loads"]]},
+    {"type": "cross_file", "q": "How does the timed serializer use the timestamp signer when loading?", "relevant": [["src/itsdangerous/timed.py", "TimedSerializer.loads"]]},
+    {"type": "cross_file", "q": "Which serializer method creates the signer object?", "relevant": [["src/itsdangerous/serializer.py", "Serializer.make_signer"]]},
+
+    {"type": "no_evidence", "q": "How are credit card refunds processed?", "relevant": []}
+  ]
+}

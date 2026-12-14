@@ -1,0 +1,35 @@
+{
+  "_comment": "Each question lists the chunks that answer it, as file path plus symbol name (null symbol = any chunk of that file; \"@N\" = the chunk starting at line N). A question counts as found when any listed chunk is in the top k. Questions of type no_evidence have no answer in the repository.",
+  "questions": [
+    {"type": "exact_identifier", "q": "calculate_late_fee", "relevant": [["library/fines.py", "calculate_late_fee"]]},
+    {"type": "exact_identifier", "q": "What does reserve_copy do?", "relevant": [["library/inventory.py", "CopyTracker.reserve_copy"]]},
+    {"type": "exact_identifier", "q": "fetchSuggestions", "relevant": [["web/static/searchBox.js", "SearchBox.fetchSuggestions"]]},
+    {"type": "exact_identifier", "q": "Where is LoanLimitExceeded raised?", "relevant": [["library/loans.py", "checkout_book"]]},
+    {"type": "exact_identifier", "q": "EmailDeliveryError", "relevant": [["library/notifications.py", "send_due_reminder"], ["library/notifications.py", "@1"]]},
+
+    {"type": "filename", "q": "What is in notifications.py?", "relevant": [["library/notifications.py", null]]},
+    {"type": "filename", "q": "searchBox.js", "relevant": [["web/static/searchBox.js", null]]},
+    {"type": "filename", "q": "What does fines.py contain?", "relevant": [["library/fines.py", null]]},
+    {"type": "filename", "q": "deploy/settings.yaml", "relevant": [["deploy/settings.yaml", null]]},
+
+    {"type": "semantic", "q": "How are user credentials stored securely?", "relevant": [["library/auth.py", "hash_password"]]},
+    {"type": "semantic", "q": "What stops someone from borrowing too many items at once?", "relevant": [["library/loans.py", "checkout_book"]]},
+    {"type": "semantic", "q": "How does the page avoid sending a request on every keystroke?", "relevant": [["web/static/checkout.js", "debounce"], ["web/static/searchBox.js", "SearchBox.constructor"]]},
+    {"type": "semantic", "q": "What happens if the storage layer is not ready when the app starts?", "relevant": [["library/db.py", "connect"]]},
+    {"type": "semantic", "q": "How much does it cost to hand an item in after the deadline?", "relevant": [["library/fines.py", "calculate_late_fee"]]},
+
+    {"type": "behaviour", "q": "What is the largest penalty a member can be charged for one book?", "relevant": [["library/fines.py", "calculate_late_fee"], ["library/fines.py", null]]},
+    {"type": "behaviour", "q": "How does search treat upper case, lower case and accented letters?", "relevant": [["library/search.py", "normalize_query"]]},
+    {"type": "behaviour", "q": "When does a sign-in session stop being valid?", "relevant": [["library/auth.py", "read_session_token"]]},
+    {"type": "behaviour", "q": "How many times can a member extend a loan?", "relevant": [["library/loans.py", "renew_loan"]]},
+
+    {"type": "cross_file", "q": "Which code uses calculate_late_fee when a book comes back?", "relevant": [["library/loans.py", "return_book"]]},
+    {"type": "cross_file", "q": "How does lending a book change the number of copies on the shelf?", "relevant": [["library/loans.py", "checkout_book"], ["library/inventory.py", "CopyTracker.reserve_copy"]]},
+    {"type": "cross_file", "q": "Where do the settings used to open the database come from?", "relevant": [["library/config.py", "load_settings"], ["library/db.py", "connect"]]},
+    {"type": "cross_file", "q": "Which script reuses the debounce helper from the checkout page?", "relevant": [["web/static/searchBox.js", null]]},
+
+    {"type": "no_evidence", "q": "How are credit card refunds processed?", "relevant": []},
+    {"type": "no_evidence", "q": "How does the app upload files to S3?", "relevant": []},
+    {"type": "no_evidence", "q": "Where is the GraphQL schema defined?", "relevant": []}
+  ]
+}

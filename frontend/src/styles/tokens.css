@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+:root {
+  --paper: #f2f4f3;
+  --sheet: #ffffff;
+  --graphite: #1e2933;
+  --pencil: #66737f;
+  --rule: #d5dbdf;
+  --marker: #f6d44c;
+  --marker-alpha: 0.35;
+  --verified: #1e7f68;
+  --redpen: #c2412f;
+  --review: #b7791f;
+  --info: #2563a8;
+  --shadow-float: 0 8px 24px rgba(30, 41, 51, 0.12);
+}
+
+/* Optional dark "lightbox" theme */
+:root[data-theme="dark"] {
+  --paper: #141b21;
+  --sheet: #1b242c;
+  --graphite: #e6ebee;
+  --pencil: #9aa7b1;
+  --rule: #2c3842;
+  --marker: #e9c53a;
+  --marker-alpha: 0.3;
+  --verified: #3fb896;
+  --redpen: #e0604e;
+  --review: #d9a441;
+  --info: #6aa9e8;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-graphite: var(--graphite);
+  --color-pencil: var(--pencil);
+  --color-rule: var(--rule);
+  --color-marker: var(--marker);
+  --color-verified: var(--verified);
+  --color-redpen: var(--redpen);
+  --color-review: var(--review);
+  --color-info: var(--info);
+  --shadow-float: var(--shadow-float);
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  /* Type scale, ratio 1.25 */
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 19px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
+  --text-3xl: 38px;
+  --text-4xl: 48px;
+  --text-5xl: 64px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--graphite);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+:focus-visible {
+  outline: 2px solid var(--graphite);
+  outline-offset: 2px;
+}

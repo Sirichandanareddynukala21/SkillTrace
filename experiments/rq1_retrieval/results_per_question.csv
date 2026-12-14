@@ -1,0 +1,111 @@
+method,type,question,rank_of_first_relevant,top1
+A. BM25 only,exact_identifier,calculate_late_fee,1,library/fines.py:9-14
+A. BM25 only,exact_identifier,What does reserve_copy do?,1,library/inventory.py:22-26
+A. BM25 only,exact_identifier,fetchSuggestions,1,web/static/searchBox.js:21-25
+A. BM25 only,exact_identifier,Where is LoanLimitExceeded raised?,2,library/loans.py:1-16
+A. BM25 only,exact_identifier,EmailDeliveryError,1,library/notifications.py:19-25
+A. BM25 only,filename,What is in notifications.py?,1,library/notifications.py:1-9
+A. BM25 only,filename,searchBox.js,1,web/static/searchBox.js:1-4
+A. BM25 only,filename,What does fines.py contain?,1,library/fines.py:1-8
+A. BM25 only,filename,deploy/settings.yaml,1,deploy/settings.yaml:1-9
+A. BM25 only,semantic,How are user credentials stored securely?,,library/auth.py:18-22
+A. BM25 only,semantic,What stops someone from borrowing too many items at once?,1,library/loans.py:17-26
+A. BM25 only,semantic,How does the page avoid sending a request on every keystroke?,,README.md:12-16
+A. BM25 only,semantic,What happens if the storage layer is not ready when the app starts?,10,deploy/settings.yaml:1-9
+A. BM25 only,semantic,How much does it cost to hand an item in after the deadline?,2,web/static/checkout.js:21-28
+A. BM25 only,behaviour,What is the largest penalty a member can be charged for one book?,1,library/fines.py:23-30
+A. BM25 only,behaviour,"How does search treat upper case, lower case and accented letters?",1,library/search.py:5-9
+A. BM25 only,behaviour,When does a sign-in session stop being valid?,4,library/auth.py:25-30
+A. BM25 only,behaviour,How many times can a member extend a loan?,5,library/loans.py:17-26
+A. BM25 only,cross_file,Which code uses calculate_late_fee when a book comes back?,1,library/loans.py:29-36
+A. BM25 only,cross_file,How does lending a book change the number of copies on the shelf?,9,tests/test_loans.py:12-16
+A. BM25 only,cross_file,Where do the settings used to open the database come from?,1,library/db.py:10-20
+A. BM25 only,cross_file,Which script reuses the debounce helper from the checkout page?,3,README.md:12-16
+B. CodeBERT only,exact_identifier,calculate_late_fee,2,tests/test_loans.py:7-9
+B. CodeBERT only,exact_identifier,What does reserve_copy do?,,README.md:1-5
+B. CodeBERT only,exact_identifier,fetchSuggestions,,web/static/searchBox.js:1-4
+B. CodeBERT only,exact_identifier,Where is LoanLimitExceeded raised?,,README.md:1-5
+B. CodeBERT only,exact_identifier,EmailDeliveryError,3,web/static/searchBox.js:1-4
+B. CodeBERT only,filename,What is in notifications.py?,8,README.md:1-5
+B. CodeBERT only,filename,searchBox.js,1,web/static/searchBox.js:1-4
+B. CodeBERT only,filename,What does fines.py contain?,10,README.md:1-5
+B. CodeBERT only,filename,deploy/settings.yaml,2,tests/test_loans.py:1-6
+B. CodeBERT only,semantic,How are user credentials stored securely?,,README.md:1-5
+B. CodeBERT only,semantic,What stops someone from borrowing too many items at once?,,README.md:1-5
+B. CodeBERT only,semantic,How does the page avoid sending a request on every keystroke?,,README.md:1-5
+B. CodeBERT only,semantic,What happens if the storage layer is not ready when the app starts?,,README.md:1-5
+B. CodeBERT only,semantic,How much does it cost to hand an item in after the deadline?,,README.md:1-5
+B. CodeBERT only,behaviour,What is the largest penalty a member can be charged for one book?,8,README.md:1-5
+B. CodeBERT only,behaviour,"How does search treat upper case, lower case and accented letters?",,README.md:1-5
+B. CodeBERT only,behaviour,When does a sign-in session stop being valid?,,README.md:1-5
+B. CodeBERT only,behaviour,How many times can a member extend a loan?,,README.md:1-5
+B. CodeBERT only,cross_file,Which code uses calculate_late_fee when a book comes back?,,README.md:1-5
+B. CodeBERT only,cross_file,How does lending a book change the number of copies on the shelf?,,README.md:1-5
+B. CodeBERT only,cross_file,Where do the settings used to open the database come from?,,README.md:1-5
+B. CodeBERT only,cross_file,Which script reuses the debounce helper from the checkout page?,3,README.md:1-5
+C. CodeBERT + BM25 (RRF),exact_identifier,calculate_late_fee,1,library/fines.py:9-14
+C. CodeBERT + BM25 (RRF),exact_identifier,What does reserve_copy do?,7,tests/test_loans.py:12-16
+C. CodeBERT + BM25 (RRF),exact_identifier,fetchSuggestions,2,web/static/searchBox.js:1-4
+C. CodeBERT + BM25 (RRF),exact_identifier,Where is LoanLimitExceeded raised?,7,library/notifications.py:1-9
+C. CodeBERT + BM25 (RRF),exact_identifier,EmailDeliveryError,1,library/notifications.py:1-9
+C. CodeBERT + BM25 (RRF),filename,What is in notifications.py?,2,tests/test_loans.py:1-6
+C. CodeBERT + BM25 (RRF),filename,searchBox.js,1,web/static/searchBox.js:1-4
+C. CodeBERT + BM25 (RRF),filename,What does fines.py contain?,2,README.md:12-16
+C. CodeBERT + BM25 (RRF),filename,deploy/settings.yaml,1,deploy/settings.yaml:1-9
+C. CodeBERT + BM25 (RRF),semantic,How are user credentials stored securely?,,README.md:1-5
+C. CodeBERT + BM25 (RRF),semantic,What stops someone from borrowing too many items at once?,4,library/inventory.py:1-13
+C. CodeBERT + BM25 (RRF),semantic,How does the page avoid sending a request on every keystroke?,,README.md:12-16
+C. CodeBERT + BM25 (RRF),semantic,What happens if the storage layer is not ready when the app starts?,,deploy/settings.yaml:1-9
+C. CodeBERT + BM25 (RRF),semantic,How much does it cost to hand an item in after the deadline?,4,web/static/checkout.js:21-28
+C. CodeBERT + BM25 (RRF),behaviour,What is the largest penalty a member can be charged for one book?,10,tests/test_loans.py:1-6
+C. CodeBERT + BM25 (RRF),behaviour,"How does search treat upper case, lower case and accented letters?",3,web/static/searchBox.js:1-4
+C. CodeBERT + BM25 (RRF),behaviour,When does a sign-in session stop being valid?,7,library/auth.py:1-10
+C. CodeBERT + BM25 (RRF),behaviour,How many times can a member extend a loan?,,web/static/searchBox.js:1-4
+C. CodeBERT + BM25 (RRF),cross_file,Which code uses calculate_late_fee when a book comes back?,9,README.md:1-5
+C. CodeBERT + BM25 (RRF),cross_file,How does lending a book change the number of copies on the shelf?,,tests/test_loans.py:12-16
+C. CodeBERT + BM25 (RRF),cross_file,Where do the settings used to open the database come from?,5,README.md:12-16
+C. CodeBERT + BM25 (RRF),cross_file,Which script reuses the debounce helper from the checkout page?,2,README.md:12-16
+D. MiniLM only,exact_identifier,calculate_late_fee,1,library/fines.py:9-14
+D. MiniLM only,exact_identifier,What does reserve_copy do?,1,library/inventory.py:22-26
+D. MiniLM only,exact_identifier,fetchSuggestions,1,web/static/searchBox.js:21-25
+D. MiniLM only,exact_identifier,Where is LoanLimitExceeded raised?,3,library/loans.py:1-16
+D. MiniLM only,exact_identifier,EmailDeliveryError,1,library/notifications.py:1-9
+D. MiniLM only,filename,What is in notifications.py?,1,library/notifications.py:1-9
+D. MiniLM only,filename,searchBox.js,1,web/static/searchBox.js:5-9
+D. MiniLM only,filename,What does fines.py contain?,1,library/fines.py:1-8
+D. MiniLM only,filename,deploy/settings.yaml,1,deploy/settings.yaml:1-9
+D. MiniLM only,semantic,How are user credentials stored securely?,2,library/auth.py:18-22
+D. MiniLM only,semantic,What stops someone from borrowing too many items at once?,1,library/loans.py:17-26
+D. MiniLM only,semantic,How does the page avoid sending a request on every keystroke?,1,web/static/searchBox.js:5-9
+D. MiniLM only,semantic,What happens if the storage layer is not ready when the app starts?,1,library/db.py:10-20
+D. MiniLM only,semantic,How much does it cost to hand an item in after the deadline?,1,library/fines.py:9-14
+D. MiniLM only,behaviour,What is the largest penalty a member can be charged for one book?,4,library/loans.py:1-16
+D. MiniLM only,behaviour,"How does search treat upper case, lower case and accented letters?",1,library/search.py:5-9
+D. MiniLM only,behaviour,When does a sign-in session stop being valid?,1,library/auth.py:33-41
+D. MiniLM only,behaviour,How many times can a member extend a loan?,1,library/loans.py:39-45
+D. MiniLM only,cross_file,Which code uses calculate_late_fee when a book comes back?,1,library/loans.py:29-36
+D. MiniLM only,cross_file,How does lending a book change the number of copies on the shelf?,1,library/loans.py:17-26
+D. MiniLM only,cross_file,Where do the settings used to open the database come from?,2,README.md:12-16
+D. MiniLM only,cross_file,Which script reuses the debounce helper from the checkout page?,1,web/static/searchBox.js:1-4
+E. MiniLM + BM25 (RRF),exact_identifier,calculate_late_fee,1,library/fines.py:9-14
+E. MiniLM + BM25 (RRF),exact_identifier,What does reserve_copy do?,1,library/inventory.py:22-26
+E. MiniLM + BM25 (RRF),exact_identifier,fetchSuggestions,1,web/static/searchBox.js:21-25
+E. MiniLM + BM25 (RRF),exact_identifier,Where is LoanLimitExceeded raised?,2,library/loans.py:1-16
+E. MiniLM + BM25 (RRF),exact_identifier,EmailDeliveryError,1,library/notifications.py:1-9
+E. MiniLM + BM25 (RRF),filename,What is in notifications.py?,1,library/notifications.py:1-9
+E. MiniLM + BM25 (RRF),filename,searchBox.js,1,web/static/searchBox.js:1-4
+E. MiniLM + BM25 (RRF),filename,What does fines.py contain?,1,library/fines.py:1-8
+E. MiniLM + BM25 (RRF),filename,deploy/settings.yaml,1,deploy/settings.yaml:1-9
+E. MiniLM + BM25 (RRF),semantic,How are user credentials stored securely?,2,library/auth.py:18-22
+E. MiniLM + BM25 (RRF),semantic,What stops someone from borrowing too many items at once?,1,library/loans.py:17-26
+E. MiniLM + BM25 (RRF),semantic,How does the page avoid sending a request on every keystroke?,5,README.md:12-16
+E. MiniLM + BM25 (RRF),semantic,What happens if the storage layer is not ready when the app starts?,2,deploy/settings.yaml:1-9
+E. MiniLM + BM25 (RRF),semantic,How much does it cost to hand an item in after the deadline?,1,library/fines.py:9-14
+E. MiniLM + BM25 (RRF),behaviour,What is the largest penalty a member can be charged for one book?,1,library/fines.py:23-30
+E. MiniLM + BM25 (RRF),behaviour,"How does search treat upper case, lower case and accented letters?",1,library/search.py:5-9
+E. MiniLM + BM25 (RRF),behaviour,When does a sign-in session stop being valid?,2,library/auth.py:25-30
+E. MiniLM + BM25 (RRF),behaviour,How many times can a member extend a loan?,2,library/loans.py:17-26
+E. MiniLM + BM25 (RRF),cross_file,Which code uses calculate_late_fee when a book comes back?,1,library/loans.py:29-36
+E. MiniLM + BM25 (RRF),cross_file,How does lending a book change the number of copies on the shelf?,3,tests/test_loans.py:12-16
+E. MiniLM + BM25 (RRF),cross_file,Where do the settings used to open the database come from?,1,library/db.py:10-20
+E. MiniLM + BM25 (RRF),cross_file,Which script reuses the debounce helper from the checkout page?,2,README.md:12-16

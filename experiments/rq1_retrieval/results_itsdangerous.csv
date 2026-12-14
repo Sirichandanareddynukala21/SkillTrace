@@ -1,0 +1,31 @@
+method,questions,n,hit@1,hit@3,hit@5,hit@10,mrr
+A. BM25 only,all,19,7,9,12,14,0.474
+A. BM25 only,exact_identifier,5,4,4,4,4,0.8
+A. BM25 only,filename,3,1,3,3,3,0.667
+A. BM25 only,semantic,5,1,1,2,4,0.302
+A. BM25 only,behaviour,3,0,0,2,2,0.167
+A. BM25 only,cross_file,3,1,1,1,1,0.333
+B. CodeBERT only,all,19,0,0,0,2,0.013
+B. CodeBERT only,exact_identifier,5,0,0,0,1,0.025
+B. CodeBERT only,filename,3,0,0,0,1,0.042
+B. CodeBERT only,semantic,5,0,0,0,0,0.0
+B. CodeBERT only,behaviour,3,0,0,0,0,0.0
+B. CodeBERT only,cross_file,3,0,0,0,0,0.0
+C. CodeBERT + BM25 (RRF),all,19,3,5,6,12,0.257
+C. CodeBERT + BM25 (RRF),exact_identifier,5,1,2,3,4,0.383
+C. CodeBERT + BM25 (RRF),filename,3,2,2,2,3,0.722
+C. CodeBERT + BM25 (RRF),semantic,5,0,0,0,2,0.049
+C. CodeBERT + BM25 (RRF),behaviour,3,0,0,0,2,0.074
+C. CodeBERT + BM25 (RRF),cross_file,3,0,1,1,1,0.111
+D. MiniLM only,all,19,9,13,13,17,0.594
+D. MiniLM only,exact_identifier,5,4,4,4,5,0.822
+D. MiniLM only,filename,3,2,3,3,3,0.833
+D. MiniLM only,semantic,5,2,2,2,4,0.447
+D. MiniLM only,behaviour,3,0,3,3,3,0.444
+D. MiniLM only,cross_file,3,1,1,1,2,0.367
+E. MiniLM + BM25 (RRF),all,19,11,12,15,16,0.65
+E. MiniLM + BM25 (RRF),exact_identifier,5,4,4,4,5,0.82
+E. MiniLM + BM25 (RRF),filename,3,3,3,3,3,1.0
+E. MiniLM + BM25 (RRF),semantic,5,2,2,4,4,0.5
+E. MiniLM + BM25 (RRF),behaviour,3,1,2,3,3,0.583
+E. MiniLM + BM25 (RRF),cross_file,3,1,1,1,1,0.333

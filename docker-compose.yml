@@ -1,0 +1,94 @@
+# SkillTrace AI development stack.  Start: make up   Stop: make down   Wipe data: make docker-reset
+# Gemini is a hosted API, so it is configuration (GEMINI_API_KEY in .env), not a service here.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: skilltrace
+      POSTGRES_PASSWORD: skilltrace
+      POSTGRES_DB: skilltrace
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skilltrace"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  chroma:
+    image: chromadb/chroma:1.5.9
+    ports:
+      - "${CHROMA_PORT:-8001}:8000"
+    volumes:
+      - chroma_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8000'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Local fallback model. Behind a profile so it can be switched off when the host's Ollama is used
+  # instead (see COMPOSE_PROFILES and DOCKER_OLLAMA_BASE_URL in .env). Pull a model with: make ollama-pull
+  ollama:
+    image: ollama/ollama:0.34.2
+    profiles: ["ollama"]
+    ports:
+      - "${OLLAMA_PORT:-11435}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    environment:
+      # Inside the Compose network, services are reached by name, not localhost.
+      DATABASE_URL: postgresql+psycopg://skilltrace:skilltrace@db:5432/skilltrace
+      CHROMA_URL: http://chroma:8000
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://ollama:11434/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BACKEND_PORT:-8010}:8010"
+    volumes:
+      - app_data:/srv/data  # embedding model cache, uploaded resumes
+    depends_on:
+      db:
+        condition: service_healthy
+      chroma:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8010/api/health"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      # The browser calls /api on port 5173; Vite forwards it to the backend service.
+      BACKEND_URL: http://backend:8010
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/srv/frontend/src  # live reload while developing
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  chroma_data:
+  ollama_data:
+  app_data:

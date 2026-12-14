@@ -1,0 +1,96 @@
+method,type,question,rank_of_first_relevant,top1
+A. BM25 only,exact_identifier,derive_key,1,src/itsdangerous/signer.py:182-213
+A. BM25 only,exact_identifier,What does base64_decode do?,1,src/itsdangerous/encoding.py:28-38
+A. BM25 only,exact_identifier,iter_unsigners,1,src/itsdangerous/timed.py:177-180
+A. BM25 only,exact_identifier,Where is SignatureExpired raised?,,src/itsdangerous/exc.py:60-63
+A. BM25 only,exact_identifier,_make_keys_list,1,src/itsdangerous/signer.py:67-73
+A. BM25 only,filename,url_safe.py,2,tests/test_itsdangerous/test_url_safe.py:1-11
+A. BM25 only,filename,What is in encoding.py?,2,tests/test_itsdangerous/test_encoding.py:1-10
+A. BM25 only,filename,What does exc.py contain?,1,src/itsdangerous/exc.py:60-63
+A. BM25 only,semantic,where is the timestamp checked for expiry,7,src/itsdangerous/timed.py:29-33
+A. BM25 only,semantic,how is the signature compared safely,5,src/itsdangerous/url_safe.py:1-22
+A. BM25 only,semantic,how is data compressed before encoding,1,src/itsdangerous/url_safe.py:55-69
+A. BM25 only,semantic,how is the secret turned into the key used for signing,6,src/itsdangerous/signer.py:129-173
+A. BM25 only,semantic,How can old secrets still be accepted after rotating to a new one?,,docs/concepts.rst:101-154
+A. BM25 only,behaviour,what happens when the signature does not match,4,src/itsdangerous/exc.py:17-24
+A. BM25 only,behaviour,What happens when the payload cannot be decoded?,4,docs/serializer.rst:51-110
+A. BM25 only,behaviour,What is returned when loading untrusted data fails verification?,,README.md:3-15
+A. BM25 only,cross_file,how does the serializer load a signed payload,,tests/test_itsdangerous/test_serializer.py:71-78
+A. BM25 only,cross_file,How does the timed serializer use the timestamp signer when loading?,,docs/timed.rst:1-28
+A. BM25 only,cross_file,Which serializer method creates the signer object?,1,src/itsdangerous/serializer.py:278-285
+B. CodeBERT only,exact_identifier,derive_key,,tests/test_itsdangerous/test_serializer.py:40-42
+B. CodeBERT only,exact_identifier,What does base64_decode do?,,docs/encoding.rst:1-8
+B. CodeBERT only,exact_identifier,iter_unsigners,,docs/encoding.rst:1-8
+B. CodeBERT only,exact_identifier,Where is SignatureExpired raised?,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,exact_identifier,_make_keys_list,8,tests/test_itsdangerous/test_serializer.py:40-42
+B. CodeBERT only,filename,url_safe.py,,tests/test_itsdangerous/test_serializer.py:40-42
+B. CodeBERT only,filename,What is in encoding.py?,8,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,filename,What does exc.py contain?,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,semantic,where is the timestamp checked for expiry,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,semantic,how is the signature compared safely,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,semantic,how is data compressed before encoding,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,semantic,how is the secret turned into the key used for signing,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,semantic,How can old secrets still be accepted after rotating to a new one?,,README.md:3-15
+B. CodeBERT only,behaviour,what happens when the signature does not match,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,behaviour,What happens when the payload cannot be decoded?,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,behaviour,What is returned when loading untrusted data fails verification?,,README.md:3-15
+B. CodeBERT only,cross_file,how does the serializer load a signed payload,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,cross_file,How does the timed serializer use the timestamp signer when loading?,,src/itsdangerous/serializer.py:154-157
+B. CodeBERT only,cross_file,Which serializer method creates the signer object?,,src/itsdangerous/serializer.py:154-157
+C. CodeBERT + BM25 (RRF),exact_identifier,derive_key,6,tests/test_itsdangerous/test_signer.py:19-21
+C. CodeBERT + BM25 (RRF),exact_identifier,What does base64_decode do?,4,docs/encoding.rst:1-8
+C. CodeBERT + BM25 (RRF),exact_identifier,iter_unsigners,2,docs/encoding.rst:1-8
+C. CodeBERT + BM25 (RRF),exact_identifier,Where is SignatureExpired raised?,,src/itsdangerous/exc.py:64-73
+C. CodeBERT + BM25 (RRF),exact_identifier,_make_keys_list,1,src/itsdangerous/signer.py:67-73
+C. CodeBERT + BM25 (RRF),filename,url_safe.py,6,tests/test_itsdangerous/test_url_safe.py:12-14
+C. CodeBERT + BM25 (RRF),filename,What is in encoding.py?,1,src/itsdangerous/encoding.py:11-17
+C. CodeBERT + BM25 (RRF),filename,What does exc.py contain?,1,src/itsdangerous/exc.py:17-24
+C. CodeBERT + BM25 (RRF),semantic,where is the timestamp checked for expiry,,tests/test_itsdangerous/test_timed.py:30-32
+C. CodeBERT + BM25 (RRF),semantic,how is the signature compared safely,10,src/itsdangerous/serializer.py:154-157
+C. CodeBERT + BM25 (RRF),semantic,how is data compressed before encoding,7,README.md:3-15
+C. CodeBERT + BM25 (RRF),semantic,how is the secret turned into the key used for signing,,src/itsdangerous/serializer.py:154-157
+C. CodeBERT + BM25 (RRF),semantic,How can old secrets still be accepted after rotating to a new one?,,.github/ISSUE_TEMPLATE/feature-request.md:1-15
+C. CodeBERT + BM25 (RRF),behaviour,what happens when the signature does not match,9,src/itsdangerous/serializer.py:154-157
+C. CodeBERT + BM25 (RRF),behaviour,What happens when the payload cannot be decoded?,9,src/itsdangerous/exc.py:64-73
+C. CodeBERT + BM25 (RRF),behaviour,What is returned when loading untrusted data fails verification?,,README.md:3-15
+C. CodeBERT + BM25 (RRF),cross_file,how does the serializer load a signed payload,,src/itsdangerous/serializer.py:154-157
+C. CodeBERT + BM25 (RRF),cross_file,How does the timed serializer use the timestamp signer when loading?,,README.md:3-15
+C. CodeBERT + BM25 (RRF),cross_file,Which serializer method creates the signer object?,3,src/itsdangerous/signer.py:46-55
+D. MiniLM only,exact_identifier,derive_key,1,src/itsdangerous/signer.py:182-213
+D. MiniLM only,exact_identifier,What does base64_decode do?,1,src/itsdangerous/encoding.py:28-38
+D. MiniLM only,exact_identifier,iter_unsigners,1,src/itsdangerous/timed.py:177-180
+D. MiniLM only,exact_identifier,Where is SignatureExpired raised?,9,src/itsdangerous/exc.py:60-63
+D. MiniLM only,exact_identifier,_make_keys_list,1,src/itsdangerous/signer.py:67-73
+D. MiniLM only,filename,url_safe.py,2,docs/url_safe.rst:1-21
+D. MiniLM only,filename,What is in encoding.py?,1,src/itsdangerous/encoding.py:11-17
+D. MiniLM only,filename,What does exc.py contain?,1,src/itsdangerous/exc.py:14-16
+D. MiniLM only,semantic,where is the timestamp checked for expiry,8,docs/timed.rst:1-28
+D. MiniLM only,semantic,how is the signature compared safely,1,src/itsdangerous/signer.py:24-28
+D. MiniLM only,semantic,how is data compressed before encoding,1,src/itsdangerous/url_safe.py:55-69
+D. MiniLM only,semantic,how is the secret turned into the key used for signing,9,src/itsdangerous/signer.py:175-180
+D. MiniLM only,semantic,How can old secrets still be accepted after rotating to a new one?,,src/itsdangerous/signer.py:175-180
+D. MiniLM only,behaviour,what happens when the signature does not match,3,src/itsdangerous/signer.py:24-28
+D. MiniLM only,behaviour,What happens when the payload cannot be decoded?,2,src/itsdangerous/serializer.py:271-276
+D. MiniLM only,behaviour,What is returned when loading untrusted data fails verification?,2,README.md:3-15
+D. MiniLM only,cross_file,how does the serializer load a signed payload,,docs/serializer.rst:1-60
+D. MiniLM only,cross_file,How does the timed serializer use the timestamp signer when loading?,10,src/itsdangerous/timed.py:168-176
+D. MiniLM only,cross_file,Which serializer method creates the signer object?,1,src/itsdangerous/serializer.py:278-285
+E. MiniLM + BM25 (RRF),exact_identifier,derive_key,1,src/itsdangerous/signer.py:182-213
+E. MiniLM + BM25 (RRF),exact_identifier,What does base64_decode do?,1,src/itsdangerous/encoding.py:28-38
+E. MiniLM + BM25 (RRF),exact_identifier,iter_unsigners,1,src/itsdangerous/timed.py:177-180
+E. MiniLM + BM25 (RRF),exact_identifier,Where is SignatureExpired raised?,10,src/itsdangerous/exc.py:60-63
+E. MiniLM + BM25 (RRF),exact_identifier,_make_keys_list,1,src/itsdangerous/signer.py:67-73
+E. MiniLM + BM25 (RRF),filename,url_safe.py,1,src/itsdangerous/url_safe.py:72-76
+E. MiniLM + BM25 (RRF),filename,What is in encoding.py?,1,src/itsdangerous/encoding.py:11-17
+E. MiniLM + BM25 (RRF),filename,What does exc.py contain?,1,src/itsdangerous/exc.py:14-16
+E. MiniLM + BM25 (RRF),semantic,where is the timestamp checked for expiry,4,docs/timed.rst:1-28
+E. MiniLM + BM25 (RRF),semantic,how is the signature compared safely,1,src/itsdangerous/signer.py:24-28
+E. MiniLM + BM25 (RRF),semantic,how is data compressed before encoding,1,src/itsdangerous/url_safe.py:55-69
+E. MiniLM + BM25 (RRF),semantic,how is the secret turned into the key used for signing,4,src/itsdangerous/signer.py:129-173
+E. MiniLM + BM25 (RRF),semantic,How can old secrets still be accepted after rotating to a new one?,,docs/concepts.rst:101-154
+E. MiniLM + BM25 (RRF),behaviour,what happens when the signature does not match,2,src/itsdangerous/exc.py:17-24
+E. MiniLM + BM25 (RRF),behaviour,What happens when the payload cannot be decoded?,1,src/itsdangerous/url_safe.py:23-53
+E. MiniLM + BM25 (RRF),behaviour,What is returned when loading untrusted data fails verification?,4,README.md:3-15
+E. MiniLM + BM25 (RRF),cross_file,how does the serializer load a signed payload,,tests/test_itsdangerous/test_serializer.py:71-78
+E. MiniLM + BM25 (RRF),cross_file,How does the timed serializer use the timestamp signer when loading?,,src/itsdangerous/timed.py:168-176
+E. MiniLM + BM25 (RRF),cross_file,Which serializer method creates the signer object?,1,src/itsdangerous/serializer.py:278-285

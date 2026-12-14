@@ -1,0 +1,9 @@
+service:
+  name: lendwell
+  port: 8080
+  workers: 2
+storage:
+  database_path: /var/lib/lendwell/lendwell.sqlite3
+mail:
+  host: mail.internal
+  from_address: library@example.org

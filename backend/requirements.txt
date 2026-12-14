@@ -1,0 +1,23 @@
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+sqlalchemy==2.1.2
+alembic==1.20.0
+psycopg[binary]==3.3.6
+pyjwt==2.15.1
+passlib[bcrypt]==1.7.4
+# passlib 1.7.4 breaks on bcrypt >= 4.1
+bcrypt==4.0.1
+pytest==9.1.1
+httpx==0.28.1
+# Phase 1: retrieval, parsing, embeddings
+chromadb==1.5.9
+rank-bm25==0.2.2
+tree-sitter==0.26.0
+# 0.x bundles its grammars; 1.x downloads them at runtime, which breaks offline use
+tree-sitter-language-pack==0.13.0
+transformers==5.18.0
+torch==2.14.1
+# Text from uploaded PDF resumes and job descriptions (DOCX needs only the stdlib)
+pypdf==6.19.0
